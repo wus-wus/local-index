@@ -21,7 +21,7 @@ RRF_BONUS = 0.02  # 只用来打破全局归一分完全相同的并列，不压
 
 # 启发式“结果是否值得信”的保守门槛：优先看未归一化的原始余弦相似度，
 # 其次看去掉疑问词后的有意义检索词覆盖率。门槛只用在本机 4 个索引的校准
-# 查询上，绝不把 min-max 后的排序分（Top1 恒为 1.0）当置信度。
+# 查询上，绝不把 min-max 后的相对排序分当置信度（混合模式下 Top1 也未必为 1.0）。
 CONFIDENCE_COSINE = 0.78
 CONFIDENCE_COMBINED_COSINE = 0.65
 CONFIDENCE_LEXICAL_COVERAGE = 0.55
@@ -98,8 +98,8 @@ def assess_confidence(query, results, cosine_threshold=None, lexical_threshold=N
     if results and not reliable:
         out["warning"] = (
             "低置信提示：返回结果没有达到可靠匹配门槛（最高原始余弦 %.4f，"
-            "有意义关键词覆盖 %d%%）。score 是候选集内 min-max 归一化排序分，"
-            "Top1=1.0 不等于高置信；请改写查询或补充关键词，打开原文件核实后再引用。"
+            "有意义关键词覆盖 %d%%）。score 是候选集内 min-max 归一化相对排序分，"
+            "不等于置信度；请改写查询或补充关键词，打开原文件核实后再引用。"
             % (best_cos, int(round(best_cov * 100)))
         )
     return out

@@ -13,7 +13,7 @@
 - `bridge.py watch`：每轮只读轻量 `manifest.json` 做差异比较；Ollama 不可用时指数退避（5s→60s）；新增目录首次也会自动补建索引。
 - 发布元数据：`engines.dsh`、`locale/en.json`、`locale/zh.json`、`icon.svg`、`LICENSE`（MIT）、`THIRD-PARTY-NOTICES.md`、`.gitignore`。
 - 测试：`tests/test_core.py`（单元 + 3 个示例文件的冒烟）、`tests/eval.py`（外部语料回归评测）。
-- 检索置信提示：`local_index_search` 结果带 `confidence`（high/low）、`confidence_basis`（最佳原始余弦/实词覆盖率）与低置信 warning，渲染中明确区分归一化排序分和原始余弦；判定是启发式，不保证答案正确。
+- 检索置信提示：`local_index_search` 结果带 `confidence`（high/low）、`confidence_basis`（最佳原始余弦/实词覆盖率）与低置信 warning，渲染中明确区分归一化相对排序分和原始余弦；判定是启发式，不保证答案正确。文档与工具提示明确：纯向量或单候选时 Top1 排序分可为 1.0，混合模式下也可能小于 1.0，任何排序分都不等于置信度。
 - `tests/js_smoke.mjs`：5 项 JS/UI 冒烟（设置归一化、HTTP 本机/同源守卫、低置信渲染、宿主工具/路由注册、设置页注册），不需要 DSH 或 Ollama。
 
 ### 变更

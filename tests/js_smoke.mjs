@@ -61,12 +61,12 @@ await test('HTTP 守卫只允许本机 Host 与同源 Origin', () => {
   assert.equal(T.sameOrigin(req({ host: 'localhost:62557' })), true)
 })
 
-await test('检索渲染：1.0 只叫排序分，低置信显示警告', () => {
+await test('检索渲染：排序分只叫相对分，低置信显示警告', () => {
   const low = T.renderSearch({ query: '差旅报销流程是什么' }, {
     ok: true,
     query: '差旅报销流程是什么',
     confidence: 'low',
-    warning: '低置信提示：score 是候选集内 min-max 归一化排序分，Top1=1.0 不等于高置信。',
+    warning: '低置信提示：score 是候选集内 min-max 归一化相对排序分，不等于置信度。',
     results: [{
       source: 'Desktop', path: 'sample.docx', offset: 0,
       score: 1, similarity: 0.64, snippet: '一段无关内容',
@@ -129,7 +129,7 @@ await test('宿主注册 3 个工具与 3 个路由，检索工具声明低置�
     const search = tools.find((t) => t.name === 'local_index_search')
     assert.equal(search.output.schema.properties.confidence.enum.includes('low'), true)
     assert.equal('confidence_basis' in search.output.schema.properties, true)
-    assert.match(search.description, /Top1=1\.0 不是置信度/)
+    assert.match(search.description, /Top1 也未必是 1\.0，不是置信度/)
   } finally {
     for (const dispose of disposers.reverse()) {
       try { dispose() } catch { /* cleanup */ }

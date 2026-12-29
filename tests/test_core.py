@@ -179,7 +179,7 @@ class FusionTests(unittest.TestCase):
 
 
 class ConfidenceTests(unittest.TestCase):
-    """低置信提示与“归一化 1.0 不等于高置信”的回归测试。"""
+    """低置信提示与“归一化相对排序分不等于置信度”的回归测试。"""
 
     def test_query_terms_drop_question_fillers(self):
         terms = C.query_terms("差旅报销流程是什么")
@@ -201,7 +201,7 @@ class ConfidenceTests(unittest.TestCase):
         self.assertEqual(result["confidence_basis"]["best_similarity"], 0.64)
         self.assertEqual(result["confidence_basis"]["lexical_coverage"], 0.0)
         self.assertIn("归一化", result["warning"])
-        self.assertIn("Top1=1.0", result["warning"])
+        self.assertIn("不等于置信度", result["warning"])
 
     def test_raw_cosine_can_mark_high(self):
         result = C.assess_confidence("数据库事务隔离级别", [{

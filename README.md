@@ -154,7 +154,7 @@ tests/              单元测试、3 个示例文档与回归评测脚本（含�
 
 ### 置信提示（启发式，不是概率）
 
-`local_index_search` 返回的 `score` 是**候选集内 min-max 归一化后的排序分**，Top1 恒为 1.0，**不能**把它当作置信度。结果另带原始余弦 `similarity`，以及 `confidence`（`high`/`low`）、`confidence_basis.best_similarity`、`confidence_basis.lexical_coverage`；低置信时会带 `warning`，提示读取原文或换关键词核实。判定基于同一条结果的原始余弦和问题实词覆盖率（当前阈值：余弦 ≥ 0.78；或余弦 ≥ 0.65 且实词覆盖率 ≥ 0.55），只用于让模型警惕证据不足；它是启发式，不保证答案正确，也不会把没有可靠匹配的问题伪装成确定答案。无关问题的低置信提示可避免误信，但高置信仍应核对原文。
+`local_index_search` 返回的 `score` 是**候选集内的相对排序分，不能当作置信度**：纯向量检索或候选只有一条时 Top1 可为 1.0；混合检索会先分别归一化向量分与 BM25 分再加权，Top1 也可能小于 1.0。结果另带原始余弦 `similarity`，以及 `confidence`（`high`/`low`）、`confidence_basis.best_similarity`、`confidence_basis.lexical_coverage`；低置信时会带 `warning`，提示读取原文或换关键词核实。判定基于同一条结果的原始余弦和问题实词覆盖率（当前阈值：余弦 ≥ 0.78；或余弦 ≥ 0.65 且实词覆盖率 ≥ 0.55），只用于让模型警惕证据不足；它是启发式，不保证答案正确，也不会把没有可靠匹配的问题伪装成确定答案。无关问题的低置信提示可避免误信，但高置信仍应核对原文。
 
 ## 内部 HTTP 路由
 

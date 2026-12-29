@@ -865,7 +865,7 @@ export function apply(ctx, config) {
       '在已登记的本地资料目录（.rag 索引）里语义检索文档片段，默认向量+BM25 混合检索。'
       + '问“我之前存的那份××文件”“某某资料里怎么说”时先用它定位文件，再打开原文件看全文。'
       + '省略 dir 走跨索引融合检索；给 dir 只查那个已登记目录的索引。'
-      + '注意：score 只是候选集内 min-max 归一化后的排序分，Top1=1.0 不是置信度；'
+      + '注意：score 只是候选集内的相对排序分，Top1 也未必是 1.0，不是置信度；'
       + 'confidence=low 或带 warning 时不要当成可靠答案，应说明依据不足、改写查询或打开原文件核实。',
     parameters: parametersJsonSchema({
       query: { type: 'string', description: '检索问题或关键词，自然口语短句效果最好。' },

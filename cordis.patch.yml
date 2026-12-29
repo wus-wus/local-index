@@ -1,0 +1,6 @@
+# dsh-local-index 不写死任何本机路径：目录列表、Python 解释器与监听设置
+# 都保存在 ~/.dsh/local-index/settings.json，由设置页「本地索引」管理。
+- insert:
+    - id: local-index
+      name: dsh-local-index
+      config: {}

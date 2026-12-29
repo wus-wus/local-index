@@ -1,0 +1,7 @@
+# dsh-local-index Python 依赖
+# DSH 自带运行时已包含 numpy / python-docx / python-pptx；系统 Python 需自备以下包。
+numpy>=1.24
+python-docx>=1.1
+python-pptx>=1.0
+# 读取 PDF 用 pypdf；仓库与发布包均已随附在 py/.pylibs/，如自行移除该目录再安装：
+pypdf>=5

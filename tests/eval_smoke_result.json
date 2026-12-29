@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "ran_at": "2026-12-30T01:15:33+08:00",
+  "embedding": "fake-vectors",
+  "corpus_files": 3,
+  "chunks": 3,
+  "questions": 5,
+  "k": 5,
+  "hybrid": true,
+  "alpha": 0.6,
+  "hit1": 1.0,
+  "hit3": 1.0,
+  "hit5": 1.0,
+  "mrr": 1.0,
+  "avg_ms": 0.30159950256347656,
+  "latency_note": "平均耗时含每次查询的一遍 embedding 请求，不含建索引时间",
+  "rows": [
+    {
+      "query": "生活费补助每月发多少钱",
+      "rank": 1,
+      "top": "生活费补助说明.md",
+      "top_score": 1.0,
+      "ms": 1.0
+    },
+    {
+      "query": "入团申请书怎么写",
+      "rank": 1,
+      "top": "入团申请书写作指南.md",
+      "top_score": 1.0,
+      "ms": 0.0
+    },
+    {
+      "query": "差旅报销流程是什么",
+      "rank": 1,
+      "top": "差旅报销流程.md",
+      "top_score": 1.0,
+      "ms": 0.5
+    },
+    {
+      "query": "宿舍门禁时间是几点",
+      "rank": 1,
+      "top": "生活费补助说明.md",
+      "top_score": 1.0,
+      "ms": 0.0
+    },
+    {
+      "query": "报销需要哪些票据",
+      "rank": 1,
+      "top": "差旅报销流程.md",
+      "top_score": 1.0,
+      "ms": 0.0
+    }
+  ]
+}

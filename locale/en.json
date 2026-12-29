@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Local Index",
+    "description": "Search registered local folders (vector + BM25 hybrid), auto-backfill indexes in the background, manage folders and status in Settings."
+  }
+}

@@ -63,7 +63,7 @@ Python 解释器探测顺序：设置页中填写的路径（填写后优先且�
 ```json
 {
   "action": "install_bundle",
-  "target": "github:wus-wus/my-second-repo#v0.3.0"
+  "target": "github:wus-wus/local-index#v0.3.0"
 }
 ```
 

@@ -63,7 +63,7 @@ Python 解释器探测顺序：设置页中填写的路径（填写后优先且�
 ```json
 {
   "action": "install_bundle",
-  "target": "github:YOUR_GITHUB_NAME/dsh-local-index#v0.3.0"
+  "target": "github:wus-wus/my-second-repo#v0.3.0"
 }
 ```
 
@@ -94,7 +94,7 @@ DSH 插件管理器也支持绝对本地路径、tarball 与 Git URL。**不要�
   "python": "",
   "alpha": 0.6,
   "snippetChars": 300,
-  "exclude": ["tests/fixtures", "插件开发区", "area  1"],
+  "exclude": ["tests/fixtures", "插件开发区", "area 1"],
   "runTimeoutMs": 900000,
   "watch": {
     "enabled": true,
